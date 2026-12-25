@@ -2,54 +2,49 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 
+import { contactSchema, type ContactValues } from "@/lib/contact";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import { CircleCheck, Loader2 } from "lucide-react";
 import { BlurFade } from "./ui/blur-fade";
 
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "name must be at least 2 characters.",
-  }),
-  email: z.string().email({
-    message: "Invalid email address.",
-  }),
-  message: z.string().min(2, {
-    message: "message must be at least 2 characters.",
-  }),
-});
-
 export function ContactForm() {
   const [messageSent, setMessageSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<ContactValues>({
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
       email: "",
       message: "",
+      company: "",
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: ContactValues) {
     setIsLoading(true);
 
     setFailed(false);
 
     try {
-      const res = await fetch("/api/sendEmail", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      if (!res.ok) throw new Error(`sendEmail returned ${res.status}`);
+      if (!res.ok) throw new Error(`contact returned ${res.status}`);
       setMessageSent(true);
     } catch (error) {
       console.error("Contact form failed to send", error);
@@ -83,8 +78,9 @@ export function ContactForm() {
                 render={({ field }) => (
                   <FormItem className="w-full">
                     <FormControl>
-                      <Input placeholder="Full Name" type="name" {...field} />
+                      <Input placeholder="Full Name" type="text" {...field} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -96,6 +92,7 @@ export function ContactForm() {
                     <FormControl>
                       <Input placeholder="Email" type="email" {...field} />
                     </FormControl>
+                    <FormMessage />
                   </FormItem>
                 )}
               />
@@ -112,9 +109,18 @@ export function ContactForm() {
                       {...field}
                     />
                   </FormControl>
+                  <FormMessage />
                 </FormItem>
               )}
             />
+            <div className="hidden" aria-hidden>
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                {...form.register("company")}
+              />
+            </div>
             {failed && (
               <p role="alert" className="text-sm text-destructive">
                 Your message didn&apos;t send. Please try again, or message me on{" "}
