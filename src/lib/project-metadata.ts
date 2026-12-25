@@ -5,14 +5,15 @@ import { PROJECTS } from "@/lib/site";
 export function projectMetadata(slug: string): Metadata {
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) throw new Error(`Unknown project: ${slug}`);
-  const title = `${project.title} | James Oldham`;
+  const title = `${project.seoTitle} | James Oldham`;
+  const description = `${project.description} One of James Oldham's AI projects.`;
   return {
     title,
-    description: project.description,
+    description,
     alternates: { canonical: `/${slug}` },
     openGraph: {
       title,
-      description: project.description,
+      description,
       url: `/${slug}`,
       type: "article",
       images: [project.image ?? "/avatar.jpeg"],

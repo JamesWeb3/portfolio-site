@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArticleList } from "@/components/article-list";
 import { ContactForm } from "@/components/contact-form";
+import { JsonLd } from "@/components/json-ld";
 import Footer from "@/components/sections/footer";
+import { TalkEntry } from "@/components/talk-entry";
 import { Button } from "@/components/ui/button";
+import { PERSON_REF } from "@/lib/schema";
 import {
   DESCRIPTION,
   FOUNDER_PAGE,
@@ -13,6 +17,7 @@ import {
   TAGLINE,
   TITLE,
 } from "@/lib/site";
+import { TALKS } from "@/lib/talks";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -29,8 +34,16 @@ export const metadata: Metadata = {
 
 // The Person @id is the one sentrysolutions.ai uses, so search engines read
 // both sites as describing the same James Oldham.
+const siteSchema = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "James Oldham",
+  url: SITE_URL,
+  inLanguage: "en-NZ",
+  publisher: PERSON_REF,
+};
+
 const profileSchema = {
-  "@context": "https://schema.org",
   "@type": "ProfilePage",
   "@id": `${SITE_URL}/#page`,
   url: SITE_URL,
@@ -67,31 +80,13 @@ const profileSchema = {
   },
 };
 
-const WRITING = [
-  {
-    title: "How to get your whole team actually using Claude, not just paying for it",
-    href: "https://sentrysolutions.ai/blog/get-your-team-actually-using-claude",
-  },
-  {
-    title: "Does your business need its own AI model, or is Claude or ChatGPT enough?",
-    href: "https://sentrysolutions.ai/blog/do-you-need-your-own-ai-model",
-  },
-  {
-    title: "Knowledge graph, second brain or plain search: what is a company brain made of?",
-    href: "https://sentrysolutions.ai/blog/knowledge-graph-vs-second-brain",
-  },
-];
-
 const link = "underline underline-offset-4 hover:text-muted-foreground";
 const h2 = "text-3xl font-bold tracking-tight";
 
 export default function Home() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }}
-      />
+      <JsonLd graph={[siteSchema, profileSchema]} />
 
       <div className="mx-auto flex max-w-3xl flex-col gap-20 px-6 py-16 md:py-24">
         <header className="flex flex-col gap-6">
@@ -148,19 +143,24 @@ export default function Home() {
           <p className="text-lg text-muted-foreground">
             Mostly how to get a team using AI for real work.
           </p>
-          <ul className="divide-y border-y">
-            {WRITING.map((post) => (
-              <li key={post.href}>
-                <a href={post.href} className="block py-4 text-lg hover:underline">
-                  {post.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p>
+          <ArticleList />
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/writing" className={link}>
+              See my writing page
+            </Link>
             <a href="https://sentrysolutions.ai/blog" className={link}>
               Read the rest on the Sentry AI blog
             </a>
+          </p>
+        </section>
+
+        <section id="talks" className="flex flex-col gap-6">
+          <h2 className={h2}>Talks</h2>
+          <TalkEntry talk={TALKS[0]} as="h3" />
+          <p>
+            <Link href="/talks" className={link}>
+              See my talks page
+            </Link>
           </p>
         </section>
       </div>
