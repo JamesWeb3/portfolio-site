@@ -59,7 +59,7 @@ export function ContactForm() {
       {messageSent ? (
         <BlurFade delay={0.5} duration={0.5}>
           <div className="flex flex-col items-center justify-center mt-8 gap-4">
-            <CircleCheck className="size-16 text-green-600" aria-hidden />
+            <CircleCheck className="size-16 text-foreground" aria-hidden />
             <p role="status" className="text-lg text-muted-foreground">
               Your message has been sent. Thanks, I&apos;ll be in touch.
             </p>
@@ -78,7 +78,7 @@ export function ContactForm() {
                 render={({ field }) => (
                   <FormItem className="w-full">
                     <FormControl>
-                      <Input placeholder="Full Name" type="text" {...field} />
+                      <Input placeholder="Full name" aria-label="Full name" type="text" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -90,7 +90,7 @@ export function ContactForm() {
                 render={({ field }) => (
                   <FormItem className="w-full">
                     <FormControl>
-                      <Input placeholder="Email" type="email" {...field} />
+                      <Input placeholder="Email" aria-label="Email" type="email" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -105,7 +105,8 @@ export function ContactForm() {
                   <FormControl>
                     <Textarea
                       className="resize-none h-40"
-                      placeholder="Leave your message here ..."
+                      placeholder="Your message"
+                      aria-label="Your message"
                       {...field}
                     />
                   </FormControl>
@@ -142,7 +143,7 @@ export function ContactForm() {
               {isLoading ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
               ) : (
-                <p> Send Message</p>
+                "Send message"
               )}
             </Button>
           </form>
