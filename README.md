@@ -1,8 +1,8 @@
-# James Oldham — Portfolio
+# James Oldham
 
-Welcome to my portfolio. I'm a software engineer focused on building fast, elegant web experiences using modern tools like Next.js, TypeScript, and Tailwind CSS.
+The personal site of James Oldham, AI entrepreneur and founder of Sentry AI in Auckland, New Zealand. Live at https://www.jamesoldham.dev.
 
-This site showcases selected projects, open source contributions, and experiments across AI, frontend frameworks, and full-stack product development.
+Who James is, his profile links and the project list all live in `src/lib/site.ts`.
 
 ## Tech Stack
 
