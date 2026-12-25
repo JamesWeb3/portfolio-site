@@ -65,27 +65,27 @@ export default async function ArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <main className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+      <main className="mx-auto max-w-3xl px-6 pb-16">
         <Nav />
-        <article className="mt-12 md:mt-20">
-          <h1 className="display max-w-[18ch] text-6xl md:text-8xl">
+        <article className="mt-10">
+          <h1 className="text-4xl font-bold tracking-tight text-balance md:text-5xl">
             {article.title}
           </h1>
-          <p className="mt-8 text-muted-foreground">
+          <p className="mt-4 text-muted-foreground">
             By James Oldham,{" "}
             <time dateTime={article.date}>{formatDate(article.date)}</time>
           </p>
-          <div className="mt-12 max-w-[62ch] space-y-6 text-xl leading-relaxed [&_h2]:pt-6 [&_h2]:text-3xl [&_h2]:font-bold">
+          <div className="mt-10 space-y-5 text-lg leading-relaxed [&_h2]:pt-4 [&_h2]:text-2xl [&_h2]:font-bold">
             <Body />
           </div>
         </article>
-        <aside className="mt-20 flex max-w-[44rem] items-center gap-5 border-t border-foreground pt-6">
+        <aside className="mt-16 flex items-center gap-4 border-t pt-6">
           <Image
             src="/avatar.jpeg"
             alt="James Oldham"
             width={72}
             height={72}
-            className="size-18 object-cover"
+            className="size-16 rounded-full object-cover"
           />
           <p>
             <Link href="/" className="font-bold underline underline-offset-4">

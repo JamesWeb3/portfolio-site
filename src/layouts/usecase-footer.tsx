@@ -12,7 +12,7 @@ export default function UseCaseFooter({ sector }: UseCaseFooterProps) {
         <p className="text-xs text-muted-foreground uppercase tracking-widest">{sector}</p>
       </div>
       <Link
-        href="/#work"
+        href="/#portfolio"
         className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-300"
       >
         <ArrowLeftIcon className="w-4 h-4" />

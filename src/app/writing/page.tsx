@@ -17,10 +17,10 @@ export const metadata: Metadata = {
 export default function WritingPage() {
   return (
     <>
-      <main className="mx-auto min-h-[80vh] max-w-7xl px-5 pb-24 sm:px-8">
+      <main className="mx-auto min-h-[80vh] max-w-3xl px-6 pb-16">
         <Nav />
-        <h1 className="display mt-12 text-7xl md:mt-20 md:text-9xl">Writing</h1>
-        <p className="mt-6 mb-14 max-w-[55ch] text-xl leading-relaxed">
+        <h1 className="mt-10 text-5xl font-bold tracking-tight">Writing</h1>
+        <p className="mt-4 mb-12 text-lg leading-relaxed text-muted-foreground">
           What I&apos;m building, what broke, and what I think about AI at work.
         </p>
         <ArticleList />
