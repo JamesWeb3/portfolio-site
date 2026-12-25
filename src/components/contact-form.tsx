@@ -28,6 +28,7 @@ const formSchema = z.object({
 export function ContactForm() {
   const [messageSent, setMessageSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -41,15 +42,22 @@ export function ContactForm() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
 
-    await fetch("/api/sendEmail", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values),
-    });
+    setFailed(false);
 
-    setMessageSent(true);
-
-    setIsLoading(false);
+    try {
+      const res = await fetch("/api/sendEmail", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) throw new Error(`sendEmail returned ${res.status}`);
+      setMessageSent(true);
+    } catch (error) {
+      console.error("Contact form failed to send", error);
+      setFailed(true);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -113,7 +121,24 @@ export function ContactForm() {
                 </FormItem>
               )}
             />
-            <Button className="w-full" size="lg" type="submit">
+            {failed && (
+              <p role="alert" className="text-sm text-destructive">
+                Your message didn&apos;t send. Please try again, or message me on{" "}
+                <a
+                  href="https://www.linkedin.com/in/jamesoldham-ai/"
+                  className="underline underline-offset-4"
+                >
+                  LinkedIn
+                </a>
+                .
+              </p>
+            )}
+            <Button
+              className="w-full"
+              size="lg"
+              type="submit"
+              disabled={isLoading}
+            >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
               ) : (
