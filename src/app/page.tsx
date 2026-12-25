@@ -137,7 +137,10 @@ export default function Home() {
             Mostly how to get a team using AI for real work.
           </p>
           <ArticleList />
-          <p>
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/writing" className={link}>
+              See my writing page
+            </Link>
             <a href="https://sentrysolutions.ai/blog" className={link}>
               Read the rest on the Sentry AI blog
             </a>
