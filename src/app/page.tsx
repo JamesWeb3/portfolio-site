@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArticleList } from "@/components/article-list";
 import { ContactForm } from "@/components/contact-form";
+import { JsonLd } from "@/components/json-ld";
 import Footer from "@/components/sections/footer";
 import { TalkEntry } from "@/components/talk-entry";
 import { Button } from "@/components/ui/button";
+import { PERSON_REF } from "@/lib/schema";
 import {
   DESCRIPTION,
   FOUNDER_PAGE,
@@ -32,8 +34,16 @@ export const metadata: Metadata = {
 
 // The Person @id is the one sentrysolutions.ai uses, so search engines read
 // both sites as describing the same James Oldham.
+const siteSchema = {
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: "James Oldham",
+  url: SITE_URL,
+  inLanguage: "en-NZ",
+  publisher: PERSON_REF,
+};
+
 const profileSchema = {
-  "@context": "https://schema.org",
   "@type": "ProfilePage",
   "@id": `${SITE_URL}/#page`,
   url: SITE_URL,
@@ -76,10 +86,7 @@ const h2 = "text-3xl font-bold tracking-tight";
 export default function Home() {
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }}
-      />
+      <JsonLd graph={[siteSchema, profileSchema]} />
 
       <div className="mx-auto flex max-w-3xl flex-col gap-20 px-6 py-16 md:py-24">
         <header className="flex flex-col gap-6">

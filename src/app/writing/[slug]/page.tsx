@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import Nav from "@/components/nav";
 import Footer from "@/components/sections/footer";
 import { ARTICLE_BODIES } from "@/content";
 import { ARTICLES, formatDate } from "@/lib/articles";
-import { FOUNDER_PAGE, SITE_URL, TAGLINE } from "@/lib/site";
+import { breadcrumbs, PERSON_REF } from "@/lib/schema";
+import { SITE_URL, TAGLINE } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -43,27 +45,31 @@ export default async function ArticlePage({ params }: Props) {
   const Body = ARTICLE_BODIES[slug];
   if (!article || !Body) notFound();
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: article.title,
-    description: article.description,
-    datePublished: article.date,
-    url: `${SITE_URL}/writing/${slug}`,
-    image: `${SITE_URL}/avatar.jpeg`,
-    author: {
-      "@type": "Person",
-      "@id": `${FOUNDER_PAGE}#person`,
-      name: "James Oldham",
-      url: FOUNDER_PAGE,
-    },
-  };
+  const url = `${SITE_URL}/writing/${slug}`;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      <JsonLd
+        graph={[
+          {
+            "@type": "BlogPosting",
+            "@id": `${url}#article`,
+            headline: article.title,
+            description: article.description,
+            datePublished: article.date,
+            dateModified: article.date,
+            inLanguage: "en-NZ",
+            url,
+            mainEntityOfPage: url,
+            image: `${SITE_URL}/avatar.jpeg`,
+            author: PERSON_REF,
+            publisher: PERSON_REF,
+          },
+          breadcrumbs(
+            { name: "Writing", path: "/writing" },
+            { name: article.title, path: `/writing/${slug}` },
+          ),
+        ]}
       />
       <main className="mx-auto max-w-3xl px-6 pb-16">
         <Nav />
