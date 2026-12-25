@@ -8,9 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import Image from "next/image";
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
+import { CircleCheck, Loader2 } from "lucide-react";
 import { BlurFade } from "./ui/blur-fade";
 
 const formSchema = z.object({
@@ -65,14 +64,9 @@ export function ContactForm() {
       {messageSent ? (
         <BlurFade delay={0.5} duration={0.5}>
           <div className="flex flex-col items-center justify-center mt-8 gap-4">
-            <Image
-              src="https://agentive-public.s3.amazonaws.com/email_sent.svg"
-              alt="Email sent confirmation"
-              width={120}
-              height={120}
-            />
-            <p className="text-muted-foreground text-sm">
-              Your Message has been sent!
+            <CircleCheck className="size-16 text-green-600" aria-hidden />
+            <p role="status" className="text-lg text-muted-foreground">
+              Your message has been sent. Thanks, I&apos;ll be in touch.
             </p>
           </div>
         </BlurFade>
